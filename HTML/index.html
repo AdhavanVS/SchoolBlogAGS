@@ -1,0 +1,798 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>AGS Campus Voices | Interactive Media Portal</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f9;
+            color: #2c3e50;
+            margin: 0;
+            padding: 0;
+        }
+        
+        /* AGS Branded Header */
+        header {
+            background: linear-gradient(135deg, #0f2b5c, #1a4182);
+            color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-bottom: 6px solid #f39c12;
+        }
+
+        header h1 {
+            margin: 5px 0 0 0;
+            font-size: 2.4rem;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        header p {
+            margin: 6px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1rem;
+            color: #f39c12;
+            font-weight: 600;
+        }
+
+        .logo-img {
+            max-width: 180px;
+            height: auto;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+        }
+
+        /* VIEW 1: Registration Homepage */
+        .homepage-container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .homepage-container {
+                grid-template-columns: 1fr;
+                margin: 20px auto;
+            }
+        }
+
+        .welcome-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            border-top: 6px solid #f39c12;
+            text-align: center;
+        }
+
+        .welcome-card h2 {
+            color: #0f2b5c;
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        .welcome-card p {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .homepage-gallery img {
+            width: 100%;
+            height: auto;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+            border: 4px solid white;
+        }
+
+        .divider {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: #bdc3c7;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        .divider:not(:empty)::before { margin-right: .5em; }
+        .divider:not(:empty)::after { margin-left: .5em; }
+
+        /* VIEW 2: Two-column Main Layout */
+        .main-layout {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .main-layout { grid-template-columns: 1fr; }
+        }
+
+        /* Input Form styling */
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            background-color: #0f2b5c;
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            font-size: 15px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 5px 12px rgba(15, 43, 92, 0.2);
+        }
+
+        .action-btn:hover { background-color: #1a4182; }
+        .guest-btn { background-color: #f39c12; }
+        .guest-btn:hover { background-color: #d35400; }
+
+        /* Blog Components */
+        .editor-section {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            margin-bottom: 35px;
+            border: 1px solid #e1e8ed;
+        }
+
+        .editor-section h2 {
+            margin-top: 0;
+            color: #0f2b5c;
+            border-bottom: 3px solid #f39c12;
+            padding-bottom: 8px;
+            display: inline-block;
+        }
+
+        .user-locked-badge {
+            background-color: #e8f4fd;
+            border: 1px solid #cbdcf0;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #1a4182;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        /* Feed Post Cards */
+        .feed-header {
+            color: #0f2b5c;
+            font-size: 21px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .post-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+            margin-bottom: 20px;
+            border-left: 6px solid #0f2b5c;
+            position: relative;
+        }
+
+        .category-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: #e8f4fd;
+            color: #1a4182;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .staff-badge {
+            background-color: #fef9e7 !important;
+            color: #d35400 !important;
+            border: 1px solid #f9e79f;
+        }
+
+        .post-meta {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-bottom: 12px;
+        }
+
+        .timestamp-badge {
+            font-size: 11px;
+            color: #95a5a6;
+            margin-left: 8px;
+            font-weight: normal;
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid #e5e8e8;
+            display: inline-block;
+        }
+
+        .post-content {
+            font-size: 15px;
+            line-height: 1.6;
+            color: #34495e;
+            margin-bottom: 15px;
+        }
+
+        /* Attached Post Image Styling */
+        .post-attached-img {
+            max-width: 100%;
+            max-height: 380px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin: 5px 0 15px 0;
+            display: block;
+            border: 1px solid #e1e8ed;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* Interaction Bar & Comments */
+        .interaction-bar {
+            border-top: 1px solid #f0f2f5;
+            padding-top: 12px;
+            display: flex;
+            gap: 15px;
+        }
+
+        .like-btn, .reply-toggle-btn {
+            background: #f4f6f9;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            cursor: pointer;
+            color: #555;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .like-btn:hover { background: #ffe9e9; color: #e74c3c; }
+        .reply-toggle-btn:hover { background: #e8f4fd; color: #1a4182; }
+
+        /* Comment Section Style Trees */
+        .comment-box-area {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 12px;
+        }
+
+        .comment-input-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .comment-input-row input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ccd1d1;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+
+        .comment-submit-btn {
+            background-color: #0f2b5c;
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .comment-list-wrapper {
+            border-top: 1px dashed #e5e8e8;
+            padding-top: 8px;
+        }
+
+        .single-comment {
+            font-size: 13px;
+            padding: 8px 0;
+            border-bottom: 1px solid #f2f4f4;
+            line-height: 1.4;
+        }
+
+        .comment-time {
+            font-size: 10px;
+            color: #bdc3c7;
+            margin-left: 6px;
+        }
+
+        /* Sidebar Panels */
+        .sidebar-panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+            border-top: 4px solid #0f2b5c;
+        }
+
+        .sidebar-panel h3 {
+            margin-top: 0;
+            color: #0f2b5c;
+            font-size: 17px;
+            border-bottom: 2px solid #f4f6f9;
+            padding-bottom: 8px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px dashed #f0f2f5;
+            font-size: 14px;
+        }
+
+        .sidebar-img {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="ags.png" class="logo-img" alt="Adithya Global School Logo">
+        <h1>AGS CAMPUS VOICES</h1>
+        <p>Interactive Student & Staff Message Board</p>
+    </header>
+
+    <div class="homepage-container" id="homepageArea">
+        <div class="homepage-gallery">
+            <img src="2.jpg" alt="Adithya Global School Campus View">
+        </div>
+
+        <div class="welcome-card">
+            <h2>Select Entry Mode</h2>
+            <p>Publishing messages requires the official school membership passcode verification key.</p>
+            
+            <div class="form-group">
+                <label for="regRole">Select Your Portal Profile Role:</label>
+                <select id="regRole" onchange="toggleFormFields()">
+                    <option value="Student">🎓 AGS Registered Student</option>
+                    <option value="Staff">🍎 School Staff / Teacher</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="regName">Full Name:</label>
+                <input type="text" id="regName" placeholder="Enter your full name">
+            </div>
+
+            <div id="studentFieldsWrapper">
+                <div class="form-group">
+                    <label for="regAdminNo">Admission Number:</label>
+                    <input type="text" id="regAdminNo" placeholder="e.g., AGS-2026-045">
+                </div>
+                <div class="form-group">
+                    <label for="regHouse">School House Allocation:</label>
+                    <select id="regHouse">
+                        <option value="Pegasus House (Blue)">💙 Pegasus (Blue)</option>
+                        <option value="Centaur House (Orange)">🧡 Centaur (Orange)</option>
+                        <option value="Phoenix House (Red)">❤️ Phoenix (Red)</option>
+                        <option value="Griffin House (Green)">💚 Griffin (Green)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="staffFieldsWrapper" style="display: none;">
+                <div class="form-group">
+                    <label for="staffService">Type of Service:</label>
+                    <select id="staffService">
+                        <option value="Teaching Staff">Academic Teaching Faculty</option>
+                        <option value="Administrative Staff">Administrative Management</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="staffDept">Department Handling:</label>
+                    <input type="text" id="staffDept" placeholder="e.g., Computer Science, Science">
+                </div>
+            </div>
+
+            <button class="action-btn" onclick="processRegistration()">Verify & Enter Hub →</button>
+            <div class="divider">OR</div>
+            <button class="action-btn guest-btn" onclick="enterAsGuest()">Explore as Guest Visitor 👀</button>
+        </div>
+    </div>
+
+    <div class="main-layout" id="blogHubArea" style="display: none;">
+        <div class="left-column">
+            
+            <div class="editor-section" id="creatorPanel">
+                <h2>Create a Message</h2>
+                <div style="height: 10px;"></div>
+                <div class="user-locked-badge" id="userLockedBanner">Verifying...</div>
+
+                <div class="form-group">
+                    <label for="postCategory">Choose Board Topic:</label>
+                    <select id="postCategory">
+                        <option value="General News">🏫 General Campus News</option>
+                        <option value="Events Corner">📅 Events Corner</option>
+                        <option value="AGS Achievement Corner">🏆 AGS Achievement Corner</option>
+                        <option value="Sports & Martial Arts">🥋 Sports & Martial Arts</option>
+                        <option value="Robotics & Tech">🤖 Robotics & Tech Lab</option>
+                        <option value="Science & Math">🔬 Science Corner</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="postBody">Message Text Content:</label>
+                    <textarea id="postBody" rows="4" placeholder="Type school message text updates to deploy..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="postImageFile">Attach Campus Photo (Optional):</label>
+                    <input type="file" id="postImageFile" accept="image/*" style="padding: 6px;">
+                </div>
+
+                <button class="action-btn" style="background-color: #f39c12;" onclick="publishPost()">Publish to AGS Board</button>
+            </div>
+
+            <div class="blog-feed">
+                <div class="feed-header">Active Board Communications</div>
+                <div id="feedContainer"></div>
+            </div>
+        </div>
+
+        <div class="right-column">
+            <div class="sidebar-panel">
+                <h3>📊 Live Board Activity Tracker</h3>
+                <div class="stat-row"><span>Active Saved Posts:</span> <strong id="statTotalPosts">0</strong></div>
+                <div class="stat-row"><span>Aggregated Likes:</span> <strong id="statTotalLikes">0</strong></div>
+                <div class="stat-row"><span>Clearance Identity:</span> <strong id="statClearance">Guest Mode</strong></div>
+                <div class="stat-row" style="border:none;"><span>Security Clearance:</span> <strong id="statSecurityStatus">Read-Only</strong></div>
+            </div>
+
+            <div class="sidebar-panel">
+                <h3>🏫 Campus Life Spotlight</h3>
+                <img src="1.jpg" class="sidebar-img" alt="AGS Campus Inside">
+            </div>
+
+            <div class="sidebar-panel">
+                <h3>Students celebrations</h3>
+                <img src="3.jpg" class="sidebar-img" alt="AGS Junior Robotics">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var CAMPUS_SECURITY_KEY = "AGSCBE107";
+
+        var currentUser = { role: "Guest", name: "Guest Visitor", meta: "None", canPost: false };
+        var postsDataArray = [];
+
+        function createFormattedTimestamp() {
+            var now = new Date();
+            var monthsArray = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            
+            var month = monthsArray[now.getMonth()];
+            var date = now.getDate();
+            var year = now.getFullYear(); 
+            
+            var hours = now.getHours();
+            var minutes = now.getMinutes();
+            var ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            hours = hours % 12;
+            hours = hours ? hours : 12; 
+            minutes = minutes < 10 ? '0' + minutes : minutes;
+            
+            return month + " " + date + ", " + year + " @ " + hours + ":" + minutes + " " + ampm;
+        }
+
+        // RESET SYSTEM DATA BASES COMPLETE FRESH START
+        function resetAndInitializeCleanFeed() {
+            postsDataArray = [{
+                id: 11101,
+                authorName: "System Admin",
+                authorRole: "Staff",
+                metaInfo: "Portal Network Administrator",
+                category: "General News",
+                content: "Welcome to the refreshed AGS Campus Voices Hub! The board database has been completely cleared. You can now publish fresh new posts, upload media photos, choose the new 'Events Corner' category, and test out your interactions cleanly.",
+                attachedImage: "", 
+                likesCount: 0,
+                timestamp: createFormattedTimestamp(),
+                commentsList: []
+            }];
+            saveDataToLocalStorage();
+        }
+
+        resetAndInitializeCleanFeed();
+
+        function saveDataToLocalStorage() {
+            localStorage.setItem("AGS_CAMPUS_POSTS", JSON.stringify(postsDataArray));
+        }
+
+        function toggleFormFields() {
+            var selectedRole = document.getElementById("regRole").value;
+            document.getElementById("studentFieldsWrapper").style.display = (selectedRole === "Student") ? "block" : "none";
+            document.getElementById("staffFieldsWrapper").style.display = (selectedRole === "Staff") ? "block" : "none";
+        }
+
+        function processRegistration() {
+            var inputName = document.getElementById("regName").value.trim();
+            var targetRole = document.getElementById("regRole").value;
+
+            if (inputName === "") { alert("Please enter your name."); return; }
+
+            var userPasscodeAttempt = prompt("🔒 Enter school security passcode verification key:");
+            if (userPasscodeAttempt !== CAMPUS_SECURITY_KEY) {
+                alert("❌ Incorrect Passcode! Access Denied.");
+                return;
+            }
+
+            currentUser.name = inputName;
+            currentUser.role = targetRole;
+            currentUser.canPost = true;
+
+            if (targetRole === "Student") {
+                var adminNo = document.getElementById("regAdminNo").value;
+                var house = document.getElementById("regHouse").value;
+                currentUser.meta = "House: " + house + " (" + adminNo + ")";
+                document.getElementById("statClearance").innerText = "Student Member";
+            } else {
+                var dept = document.getElementById("staffDept").value;
+                currentUser.meta = "Faculty Staff (" + dept + ")";
+                document.getElementById("statClearance").innerText = "Staff / Teacher";
+            }
+
+            document.getElementById("userLockedBanner").innerHTML = "✅ Identified: <strong>" + currentUser.name + "</strong> | " + currentUser.meta;
+            document.getElementById("statSecurityStatus").innerText = "Authorized";
+            document.getElementById("statSecurityStatus").style.color = "#2ecc71";
+
+            switchView();
+        }
+
+        function enterAsGuest() {
+            currentUser = { role: "Guest", name: "Guest Visitor", meta: "None", canPost: false };
+            document.getElementById("creatorPanel").style.display = "none";
+            document.getElementById("statClearance").innerText = "Visitor Guest View";
+            document.getElementById("statSecurityStatus").innerText = "Read Only Link Layer";
+            switchView();
+        }
+
+        function switchView() {
+            document.getElementById("homepageArea").style.display = "none";
+            document.getElementById("blogHubArea").style.display = "grid";
+            renderFeedListCards();
+        }
+
+        // DYNAMIC RENDERING LOOP
+        function renderFeedListCards() {
+            var feed = document.getElementById("feedContainer");
+            feed.innerHTML = "";
+
+            var computedTotalLikes = 0;
+            document.getElementById("statTotalPosts").innerText = postsDataArray.length;
+
+            postsDataArray.forEach(function(post) {
+                computedTotalLikes += post.likesCount;
+
+                var postCard = document.createElement("div");
+                postCard.className = "post-card";
+                
+                // Color coding rules logic logic branches
+                if (post.category === "Events Corner") {
+                    postCard.style.borderLeft = "6px solid #9b59b6"; // Purple for Events
+                } else if (post.category === "AGS Achievement Corner") {
+                    postCard.style.borderLeft = "6px solid #f1c40f"; // Gold
+                } else if (post.category === "Sports & Martial Arts") {
+                    postCard.style.borderLeft = "6px solid #2ecc71"; // Green
+                } else if (post.authorRole === "Staff") {
+                    postCard.style.borderLeft = "6px solid #e74c3c"; // Crimson Red
+                }
+
+                var topicBadge = document.createElement("div");
+                topicBadge.className = "category-badge";
+                topicBadge.innerText = post.category;
+                postCard.appendChild(topicBadge);
+
+                if (post.authorRole === "Staff") {
+                    var staffBadge = document.createElement("div");
+                    staffBadge.className = "category-badge staff-badge";
+                    staffBadge.style.right = "230px"; 
+                    if (post.category === "AGS Achievement Corner" || post.category === "Sports & Martial Arts" || post.category === "Events Corner") {
+                        staffBadge.style.right = "260px";
+                    }
+                    staffBadge.innerText = "Official Faculty 🎓";
+                    postCard.appendChild(staffBadge);
+                }
+
+                var metaDiv = document.createElement("div");
+                metaDiv.className = "post-meta";
+                metaDiv.innerHTML = "Submitted by <strong>" + post.authorName + "</strong> | " + post.metaInfo + 
+                                   ` <span class="timestamp-badge">📅 ${post.timestamp}</span>`;
+                postCard.appendChild(metaDiv);
+
+                var contentDiv = document.createElement("div");
+                contentDiv.className = "post-content";
+                contentDiv.innerText = post.content;
+                postCard.appendChild(contentDiv);
+
+                // Render image element if Base64 string data exists
+                if (post.attachedImage && post.attachedImage !== "") {
+                    var imgEl = document.createElement("img");
+                    imgEl.src = post.attachedImage;
+                    imgEl.className = "post-attached-img";
+                    imgEl.alt = "Attached Post Media Content Picture";
+                    postCard.appendChild(imgEl);
+                }
+
+                var actionsBar = document.createElement("div");
+                actionsBar.className = "interaction-bar";
+                actionsBar.innerHTML = `
+                    <button class="like-btn" onclick="executeLike(${post.id})">❤️ Support / Like (${post.likesCount})</button>
+                    <button class="reply-toggle-btn" onclick="toggleCommentsPanel(${post.id})">💬 Replies (${post.commentsList.length})</button>
+                `;
+                postCard.appendChild(actionsBar);
+
+                var commentBoxArea = document.createElement("div");
+                commentBoxArea.className = "comment-box-area";
+                commentBoxArea.id = "comments_panel_" + post.id;
+                commentBoxArea.style.display = "none";
+
+                var inputRowHtml = `
+                    <div class="comment-input-row">
+                        <input type="text" id="comment_input_field_${post.id}" placeholder="Type reply response message text line...">
+                        <button class="comment-submit-btn" onclick="executeCommentSubmit(${post.id})">Submit Reply</button>
+                    </div>
+                `;
+                
+                var commentListHtml = '<div class="comment-list-wrapper">';
+                post.commentsList.forEach(function(comment) {
+                    commentListHtml += `
+                        <div class="single-comment">
+                            <strong>${comment.commenter}:</strong> ${comment.text}
+                            <span class="comment-time">🕒 ${comment.time || 'Just Now'}</span>
+                        </div>
+                    `;
+                });
+                commentListHtml += '</div>';
+
+                commentBoxArea.innerHTML = inputRowHtml + commentListHtml;
+                postCard.appendChild(commentBoxArea);
+                feed.appendChild(postCard);
+            });
+
+            document.getElementById("statTotalLikes").innerText = computedTotalLikes;
+        }
+
+        function executeLike(postId) {
+            var postObj = postsDataArray.find(p => p.id === postId);
+            if (postObj) {
+                postObj.likesCount++;
+                saveDataToLocalStorage();
+                renderFeedListCards();
+            }
+        }
+
+        function toggleCommentsPanel(postId) {
+            var targetPanel = document.getElementById("comments_panel_" + postId);
+            targetPanel.style.display = (targetPanel.style.display === "none") ? "block" : "none";
+        }
+
+        function executeCommentSubmit(postId) {
+            var inputElement = document.getElementById("comment_input_field_" + postId);
+            var textStr = inputElement.value.trim();
+
+            if (textStr === "") { alert("Please type a comment text line first."); return; }
+
+            var postObj = postsDataArray.find(p => p.id === postId);
+            if (postObj) {
+                var dynamicAuthorStringName = currentUser.name;
+                if (currentUser.role !== "Guest") {
+                    dynamicAuthorStringName += " (" + (currentUser.role === "Student" ? "Student" : "Staff") + ")";
+                }
+
+                postObj.commentsList.push({
+                    commenter: dynamicAuthorStringName,
+                    text: textStr,
+                    time: createFormattedTimestamp()
+                });
+
+                saveDataToLocalStorage();
+                renderFeedListCards();
+                document.getElementById("comments_panel_" + postId).style.display = "block";
+            }
+        }
+
+        function publishPost() {
+            if (!currentUser.canPost) {
+                alert("Guests do not contain valid publishing authorization metrics.");
+                return;
+            }
+
+            var category = document.getElementById("postCategory").value;
+            var bodyText = document.getElementById("postBody").value.trim();
+            var imageFileInput = document.getElementById("postImageFile");
+
+            if (bodyText === "" && imageFileInput.files.length === 0) { 
+                alert("Please add some text or select an image to publish your post."); 
+                return; 
+            }
+
+            if (imageFileInput.files && imageFileInput.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var base64ImgString = e.target.result;
+                    buildAndInsertPostObject(category, bodyText, base64ImgString);
+                };
+                reader.readAsDataURL(imageFileInput.files[0]);
+            } else {
+                buildAndInsertPostObject(category, bodyText, "");
+            }
+        }
+
+        function buildAndInsertPostObject(category, bodyText, base64ImageStr) {
+            var newPost = {
+                id: Date.now(), 
+                authorName: currentUser.name,
+                authorRole: currentUser.role,
+                metaInfo: currentUser.meta,
+                category: category,
+                content: bodyText,
+                attachedImage: base64ImageStr, 
+                likesCount: 0,
+                timestamp: createFormattedTimestamp(), 
+                commentsList: []
+            };
+
+            postsDataArray.unshift(newPost);
+            saveDataToLocalStorage();
+            renderFeedListCards();
+
+            document.getElementById("postBody").value = "";
+            document.getElementById("postImageFile").value = "";
+        }
+    </script>
+</body>
+</html>
